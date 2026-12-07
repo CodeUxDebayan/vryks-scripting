@@ -9,13 +9,13 @@ import { Rich } from './Rich';
 const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
 
 /**
- * Opening a Codex volume, in five stages:
- * the inkstone ripples, the ensō paints while the turns are counted,
- * the seal-glyph surfaces, the epigraph arrives word by word,
- * and the two halves of the scroll part on their rollers.
+ * Opening scroll curtain for VRYKS Copy:
+ * the inkstone ripples, the ensō paints, the epigraph arrives,
+ * and the two halves part on their rollers.
  */
 export function Loader({ onOpen, onDone }: { onOpen: () => void; onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null);
+  const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   useGSAP(
     () => {
@@ -39,20 +39,22 @@ export function Loader({ onOpen, onDone }: { onOpen: () => void; onDone: () => v
         if (i === stage) return;
         stage = i;
         stages.forEach((s, k) =>
-          gsap.to(s, { autoAlpha: k === i ? 1 : 0, y: k === i ? 0 : k < i ? -12 : 12, duration: 0.5, ease: 'power2.out' }),
+          gsap.to(s, { autoAlpha: k === i ? 1 : 0, y: k === i ? 0 : k < i ? -12 : 12, duration: 0.45, ease: 'power2.out' }),
         );
       };
       showStage(0);
 
       const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
-      tl.fromTo(q('.ld-top > *'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, stagger: 0.12, duration: 0.8 })
-        .to(q('.ld-stone [data-draw]'), { attr: { 'stroke-dashoffset': 0 }, duration: 1.6, stagger: 0.18, ease: 'power2.inOut' }, 0.1)
-        .fromTo(q('.ld-counter'), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.2)
+      tlRef.current = tl;
+
+      tl.fromTo(q('.ld-top > *'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, stagger: 0.1, duration: 0.6 })
+        .to(q('.ld-stone [data-draw]'), { attr: { 'stroke-dashoffset': 0 }, duration: 1.2, stagger: 0.15, ease: 'power2.inOut' }, 0.05)
+        .fromTo(q('.ld-counter'), { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.15)
         .to(
           count,
           {
             v: 100,
-            duration: 2.5,
+            duration: 1.7,
             ease: 'power1.inOut',
             onUpdate: () => {
               const v = Math.round(count.v);
@@ -61,36 +63,36 @@ export function Loader({ onOpen, onDone }: { onOpen: () => void; onDone: () => v
               showStage(v < 34 ? 0 : v < 67 ? 1 : 2);
             },
           },
-          0.3,
+          0.2,
         )
-        .to(q('.ld-enso [data-draw]'), { attr: { 'stroke-dashoffset': 0 }, duration: 2.5, ease: 'power1.inOut' }, 0.3)
+        .to(q('.ld-enso [data-draw]'), { attr: { 'stroke-dashoffset': 0 }, duration: 1.7, ease: 'power1.inOut' }, 0.2)
         .fromTo(
           q('.ld-glyph'),
-          { opacity: 0, scale: 1.18, filter: 'blur(16px)' },
-          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.3, ease: 'power3.out' },
-          1.8,
+          { opacity: 0, scale: 1.15, filter: 'blur(14px)' },
+          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1, ease: 'power3.out' },
+          1.2,
         )
-        .to(q('.ld-counter, .ld-status'), { opacity: 0, y: -10, duration: 0.5 }, 2.9)
-        .to(q('.ld-art, .ld-glyph'), { scale: 0.82, y: '-9vh', duration: 1.1, ease: 'power3.inOut' }, 2.8)
+        .to(q('.ld-counter, .ld-status'), { opacity: 0, y: -10, duration: 0.4 }, 2.1)
+        .to(q('.ld-art, .ld-glyph'), { scale: 0.82, y: '-9vh', duration: 0.85, ease: 'power3.inOut' }, 2.0)
         .fromTo(
           q('.ld-epi .wi'),
           { opacity: 0, yPercent: 60, filter: 'blur(8px)' },
-          { opacity: 1, yPercent: 0, filter: 'blur(0px)', stagger: 0.06, duration: 0.7 },
-          3.1,
+          { opacity: 1, yPercent: 0, filter: 'blur(0px)', stagger: 0.05, duration: 0.55 },
+          2.25,
         )
-        .fromTo(q('.ld-attr'), { opacity: 0 }, { opacity: 1, duration: 0.8 }, '>-0.3')
+        .fromTo(q('.ld-attr'), { opacity: 0 }, { opacity: 1, duration: 0.5 }, '>-0.2')
         .add(() => {
           if (!fontsReady) {
             tl.pause();
             fonts.then(() => tl.resume());
           }
-        }, '+=0.35')
-        .to(q('.ld-stage'), { opacity: 0, scale: 0.97, filter: 'blur(10px)', duration: 0.6, ease: 'power2.in' }, '+=0.2')
-        .to(q('.ld-roller'), { opacity: 1, duration: 0.3 }, '<0.2')
-        .add(() => ink.burst(window.innerWidth / 2, window.innerHeight / 2, 1.2))
-        .to(q('.ld-curtain-l'), { xPercent: -101, duration: 1.4, ease: 'power4.inOut' }, '<')
-        .to(q('.ld-curtain-r'), { xPercent: 101, duration: 1.4, ease: 'power4.inOut' }, '<')
-        .add(onOpen, '-=1.0')
+        }, '+=0.2')
+        .to(q('.ld-stage'), { opacity: 0, scale: 0.97, filter: 'blur(10px)', duration: 0.45, ease: 'power2.in' }, '+=0.1')
+        .to(q('.ld-roller'), { opacity: 1, duration: 0.25 }, '<0.15')
+        .add(() => ink.burst(window.innerWidth / 2, window.innerHeight / 2, 1.1))
+        .to(q('.ld-curtain-l'), { xPercent: -101, duration: 1.1, ease: 'power4.inOut' }, '<')
+        .to(q('.ld-curtain-r'), { xPercent: 101, duration: 1.1, ease: 'power4.inOut' }, '<')
+        .add(onOpen, '-=0.8')
         .add(onDone);
 
       if (reduced) tl.timeScale(5);
@@ -98,8 +100,17 @@ export function Loader({ onOpen, onDone }: { onOpen: () => void; onDone: () => v
     { scope: root },
   );
 
+  const skip = () => {
+    if (tlRef.current) {
+      tlRef.current.progress(0.92);
+    } else {
+      onOpen();
+      onDone();
+    }
+  };
+
   return (
-    <div className="ld" ref={root} role="status" aria-label="Opening the codex">
+    <div className="ld" ref={root} role="status" aria-label="Opening VRYKS Copy">
       <div className="ld-curtain ld-curtain-l">
         <span className="ld-roller" />
       </div>
@@ -108,9 +119,11 @@ export function Loader({ onOpen, onDone }: { onOpen: () => void; onDone: () => v
       </div>
       <div className="ld-stage">
         <div className="ld-top lbl">
-          <span>Vryks</span>
-          <span>Codex of Scripting</span>
-          <span>Volume I</span>
+          <span>{loaderCopy.topLeft}</span>
+          <span>{loaderCopy.topMid}</span>
+          <button type="button" className="ld-skip lbl" onClick={skip} data-cursor="Skip">
+            Skip intro
+          </button>
         </div>
         <div className="ld-center">
           <svg className="ld-art" viewBox="0 0 600 600" aria-hidden>
@@ -128,14 +141,14 @@ export function Loader({ onOpen, onDone }: { onOpen: () => void; onDone: () => v
             </g>
           </svg>
           <div className="ld-glyph f-brush" aria-hidden>
-            书
+            書
           </div>
         </div>
         <div className="ld-counter">
-          <span className="lbl">Folio</span>
+          <span className="lbl">Check</span>
           <span className="ld-folio f-display">i</span>
           <span className="ld-num f-display">000</span>
-          <span className="lbl">turns of the inkstone</span>
+          <span className="lbl">before a word goes live</span>
         </div>
         <div className="ld-status f-display">
           {loaderCopy.stages.map((s) => (

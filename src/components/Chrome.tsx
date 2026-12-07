@@ -1,8 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, finePointer, reduced } from '../lib/gsap';
 import { FluidSim, ink } from '../lib/fluid';
 import { scrollToTarget } from '../lib/scroll';
-import { chapters } from '../content';
+import { Link, useRouter } from '../lib/router';
+import { globalNav } from '../content';
+import { Seal } from './Seal';
 
 /** Full-screen liquid ink layer. Pointer speed stirs it; clicks bloom it. */
 export function InkFluid() {
@@ -116,37 +118,89 @@ export function Cursor() {
 }
 
 export function Masthead() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useRouter();
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
   return (
-    <header className="mh">
-      <a
-        className="mh-brand"
-        href="#top"
-        data-cursor="Top"
-        onClick={(e) => {
-          e.preventDefault();
-          scrollToTarget(0, 2.8);
-        }}
-      >
-        <span className="mh-mark f-copper">Vryks</span>
-        <span className="lbl mh-sub">Scripting</span>
-      </a>
-      <div className="mh-center lbl" aria-live="polite">
-        <span id="mh-label">Prologue</span>
-      </div>
-      <div className="mh-folio">
-        <span className="lbl">Folio</span>
-        <span id="mh-num" className="f-display">
-          00
-        </span>
-        <span className="lbl mh-of">of 10</span>
-      </div>
-    </header>
+    <>
+      <header className="mh">
+        <Link className="mh-brand" to="/" data-cursor="Home">
+          <span className="mh-mark f-copper">{globalNav.brand}</span>
+          <span className="lbl mh-sub">{globalNav.practice}</span>
+        </Link>
+
+        <nav className="mh-nav" aria-label="Primary navigation">
+          {globalNav.links.map((item) => (
+            <Link key={item.to} to={item.to} className="mh-link lbl" data-cursor="Open">
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="mh-right">
+          <Link to={globalNav.cta.to} className="mh-cta lbl" data-cursor="Book">
+            {globalNav.cta.label}
+          </Link>
+          <button
+            type="button"
+            className="mh-burger lbl"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            {menuOpen ? 'Close' : 'Menu'}
+          </button>
+        </div>
+      </header>
+
+      {menuOpen && (
+        <div className="nav-drawer" data-theme="ink" role="dialog" aria-label="Site navigation">
+          <div className="nav-drawer-inner">
+            <div className="nav-drawer-top lbl">
+              <span>VRYKS Copy</span>
+              <span>Index of pages</span>
+            </div>
+            <nav className="nav-drawer-links">
+              {[...globalNav.links, { label: 'Work with us', to: '/work-with-us' }, { label: 'Start', to: '/start' }].map((item, i) => (
+                <Link key={item.to} to={item.to} className="nav-drawer-link" onClick={() => setMenuOpen(false)}>
+                  <span className="lbl">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="f-display">{item.label}</span>
+                </Link>
+              ))}
+            </nav>
+            <div className="nav-drawer-foot">
+              <Link to={globalNav.cta.to} className="btn-pill btn-pill-solid lbl" onClick={() => setMenuOpen(false)}>
+                {globalNav.cta.label}
+              </Link>
+              <Seal glyph="書" size="sm" />
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
-/** Vertical chapter rail with a hairline that fills like a wick. */
-export function Rail() {
+export type RailSection = { id: string; numeral: string; label: string };
+
+/** Vertical section rail with a hairline that fills like a wick. */
+export function Rail({ sections }: { sections?: RailSection[] }) {
   const fill = useRef<HTMLDivElement>(null);
+  const { pathname } = useRouter();
+
   useEffect(() => {
     const st = ScrollTrigger.create({
       start: 0,
@@ -154,11 +208,18 @@ export function Rail() {
       onUpdate: (s) => fill.current && (fill.current.style.transform = `scaleY(${s.progress})`),
     });
     return () => st.kill();
-  }, []);
+  }, [pathname]);
+
   return (
-    <nav className="rail" aria-label="Chapters">
-      {chapters.map((c) => (
-        <button key={c.id} className="rail-btn f-display" data-cursor={c.title} onClick={() => scrollToTarget('#' + c.id)}>
+    <nav className="rail" aria-label="Page sections">
+      {sections?.map((c) => (
+        <button
+          key={c.id}
+          type="button"
+          className="rail-btn f-display"
+          data-cursor={c.label}
+          onClick={() => scrollToTarget('#' + c.id, 1.8)}
+        >
           {c.numeral}
         </button>
       ))}

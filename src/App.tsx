@@ -1,38 +1,34 @@
-import { Fragment, useEffect, useState, type ReactNode } from 'react';
-import { ScrollTrigger, useGSAP } from './lib/gsap';
-import { initScroll, setFolio } from './lib/scroll';
+import { useEffect, useState } from 'react';
+import { ScrollTrigger } from './lib/gsap';
+import { initScroll } from './lib/scroll';
 import { installFog } from './lib/fog';
-import { chapters, type Chapter, type Sub, type Theme } from './content';
+import { RouterProvider, parseLocation, useRouter } from './lib/router';
 import { Loader } from './components/Loader';
-import { Cursor, InkFluid, Masthead, Rail } from './components/Chrome';
-import { Hero } from './components/Hero';
-import { InkEdge, Opener } from './components/Opener';
-import { PlateStage } from './components/PlateStage';
-import { Corridor } from './components/Corridor';
-import { Colophon, Monument } from './components/Monument';
+import { Cursor, InkFluid, Masthead, Rail, type RailSection } from './components/Chrome';
+import { Footer } from './components/Footer';
+import { HomePage } from './components/HomePage';
+import { WhatWeWritePage } from './pages/WhatWeWritePage';
+import { ScriptsPage } from './pages/ScriptsPage';
+import { HowWeWritePage } from './pages/HowWeWritePage';
+import { WorkPage } from './pages/WorkPage';
+import { CaseStudyPage } from './pages/CaseStudyPage';
+import { WorkWithUsPage } from './pages/WorkWithUsPage';
+import { FaqPage } from './pages/FaqPage';
+import { StartPage } from './pages/StartPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
-function renderSub(s: Sub, ch: Chapter) {
-  switch (s.kind) {
-    case 'plate':
-      return <PlateStage sub={s} chapter={ch} />;
-    case 'corridor':
-      return <Corridor sub={s} />;
-    case 'monument':
-      return <Monument sub={s} />;
-    case 'colophon':
-      return <Colophon sub={s} />;
-  }
-}
-
-function Footer() {
-  return (
-    <footer className="foot" data-theme="paper">
-      <span className="f-copper foot-mark">Vryks</span>
-      <span className="lbl">Scripting · a living codex in five chapters and ten folios</span>
-      <span className="lbl">© 2026 · All copy is placeholder</span>
-    </footer>
-  );
-}
+const HOME_SECTIONS: RailSection[] = [
+  { id: 'sec-hero', numeral: '01', label: 'Hero' },
+  { id: 'sec-proof', numeral: '02', label: 'Proof' },
+  { id: 'sec-problem', numeral: '03', label: 'Problem' },
+  { id: 'sec-agitation', numeral: '04', label: 'Cost' },
+  { id: 'sec-solution', numeral: '05', label: 'Process' },
+  { id: 'sec-features', numeral: '06', label: 'Craft' },
+  { id: 'sec-banned', numeral: '34', label: 'Banned' },
+  { id: 'sec-why', numeral: '07', label: 'Why us' },
+  { id: 'sec-faq', numeral: '08', label: 'FAQ' },
+  { id: 'sec-cta', numeral: '09', label: 'Start' },
+];
 
 function SvgDefs() {
   return (
@@ -52,15 +48,16 @@ function SvgDefs() {
   );
 }
 
-export default function App() {
-  const [opened, setOpened] = useState(false);
-  const [done, setDone] = useState(false);
+function AppShell() {
+  const { route } = useRouter();
+  const isInitialHome = parseLocation(window.location.pathname, window.location.search).page === 'home';
+  const [opened, setOpened] = useState(!isInitialHome);
+  const [done, setDone] = useState(!isInitialHome);
 
   useEffect(() => {
     initScroll();
     installFog();
     history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => {
@@ -68,28 +65,34 @@ export default function App() {
     document.body.classList.remove('is-loading');
     initScroll().start();
     ScrollTrigger.refresh();
-    const t = window.setTimeout(() => ScrollTrigger.refresh(), 600);
+    const t = window.setTimeout(() => ScrollTrigger.refresh(), 450);
     return () => clearTimeout(t);
   }, [done]);
 
-  // the running folio in the masthead follows whichever sheet holds the centre
-  useGSAP(() => {
-    document.querySelectorAll<HTMLElement>('[data-folio]').forEach((el) => {
-      ScrollTrigger.create({
-        trigger: el,
-        start: 'top 50%',
-        end: 'bottom 50%',
-        onToggle: (s) => s.isActive && setFolio(Number(el.dataset.folio), el.dataset.label ?? ''),
-      });
-    });
-  });
-
-  const blocks: { key: string; theme: Theme; el: ReactNode }[] = [{ key: 'hero', theme: 'paper', el: <Hero ready={opened} /> }];
-  chapters.forEach((ch) => {
-    blocks.push({ key: ch.id, theme: ch.theme, el: <Opener ch={ch} /> });
-    ch.subs.forEach((s) => blocks.push({ key: s.id, theme: s.theme, el: renderSub(s, ch) }));
-  });
-  blocks.push({ key: 'foot', theme: 'paper', el: <Footer /> });
+  const renderPage = () => {
+    switch (route.page) {
+      case 'home':
+        return <HomePage ready={opened} />;
+      case 'what-we-write':
+        return <WhatWeWritePage />;
+      case 'scripts':
+        return <ScriptsPage />;
+      case 'how-we-write':
+        return <HowWeWritePage />;
+      case 'work':
+        return <WorkPage />;
+      case 'case-study':
+        return <CaseStudyPage slug={route.slug} />;
+      case 'work-with-us':
+        return <WorkWithUsPage />;
+      case 'faq':
+        return <FaqPage />;
+      case 'start':
+        return <StartPage initialMode={route.mode} />;
+      case '404':
+        return <NotFoundPage />;
+    }
+  };
 
   return (
     <>
@@ -98,16 +101,18 @@ export default function App() {
       <InkFluid />
       <Cursor />
       <Masthead />
-      <Rail />
-      <main>
-        {blocks.map((b, i) => (
-          <Fragment key={b.key}>
-            {i > 0 && blocks[i - 1].theme !== b.theme && <InkEdge from={blocks[i - 1].theme} to={b.theme} seed={i * 13 + 5} />}
-            {b.el}
-          </Fragment>
-        ))}
-      </main>
+      <Rail sections={route.page === 'home' ? HOME_SECTIONS : undefined} />
+      <main key={route.page + (route.page === 'case-study' ? route.slug : '')}>{renderPage()}</main>
+      <Footer />
       {!done && <Loader onOpen={() => setOpened(true)} onDone={() => setDone(true)} />}
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <RouterProvider>
+      <AppShell />
+    </RouterProvider>
   );
 }

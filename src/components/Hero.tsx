@@ -2,10 +2,11 @@ import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 
 import { gsap, useGSAP, reduced, finePointer } from '../lib/gsap';
 import { DryBrush } from '../lib/drybrush';
 import { ink } from '../lib/fluid';
-import { scrollToTarget } from '../lib/scroll';
 import { circlePath } from '../lib/brush';
-import { chapters, hero } from '../content';
+import { Link } from '../lib/router';
+import { homeHero } from '../content';
 import { BrushStroke, Hair } from './BrushStroke';
+import { ActionButton } from './PagePrimitives';
 import { Rich } from './Rich';
 import { Crops, Seal } from './Seal';
 
@@ -45,15 +46,14 @@ export function Hero({ ready }: { ready: boolean }) {
         }),
       );
       gsap.to('.hero-title-wrap', {
-        yPercent: -18,
-        opacity: 0.2,
+        yPercent: -14,
+        opacity: 0.25,
         ease: 'none',
         scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
       });
       if (preview.current) gsap.set(preview.current, { xPercent: -50, yPercent: -50, autoAlpha: 0 });
       const px = preview.current ? gsap.quickTo(preview.current, 'x', { duration: 0.7, ease: 'power3' }) : null;
       const py = preview.current ? gsap.quickTo(preview.current, 'y', { duration: 0.7, ease: 'power3' }) : null;
-      // the preview floats over the open sheet, left of the index, never on the row being read
       const follow = (e: PointerEvent) => {
         px?.(Math.max(window.innerWidth * 0.2, e.clientX - window.innerWidth * 0.3));
         py?.(e.clientY - 40);
@@ -67,22 +67,22 @@ export function Hero({ ready }: { ready: boolean }) {
     { scope: root },
   );
 
-  // the intro, once the scroll curtains have parted
   useGSAP(
     () => {
       if (!ready) return;
-      const tl = gsap.timeline({ delay: 0.05 });
-      tl.fromTo('.hero-title', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 2.6, ease: 'power2.inOut' })
-        .fromTo('.hero-pre .wi', { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.07, duration: 1, ease: 'power3.out' }, 0.1)
-        .to('.hero-curves [data-draw]', { attr: { 'stroke-dashoffset': 0 }, duration: 2.8, stagger: 0.3, ease: 'power2.inOut' }, 0)
-        .fromTo('.hero-lead .wi', { opacity: 0, y: 14 }, { opacity: 1, y: 0, stagger: 0.022, duration: 0.8, ease: 'power2.out' }, 1)
-        .fromTo('.idx-row', { opacity: 0, y: 34 }, { opacity: 1, y: 0, stagger: 0.09, duration: 1, ease: 'power3.out' }, 1.1)
-        .fromTo('.hero-fade', { opacity: 0 }, { opacity: 1, stagger: 0.12, duration: 1.2 }, 1.3)
-        .fromTo('.hero .seal', { scale: 1.9, opacity: 0, rotate: -16 }, { scale: 1, opacity: 1, rotate: -5, duration: 0.6, ease: 'back.out(2.2)' }, 2.2)
+      const tl = gsap.timeline({ delay: 0.04 });
+      tl.fromTo('.hero-title', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.7, ease: 'power2.inOut' })
+        .fromTo('.hero-pre .wi', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.06, duration: 0.85, ease: 'power3.out' }, 0.08)
+        .to('.hero-curves [data-draw]', { attr: { 'stroke-dashoffset': 0 }, duration: 2.2, stagger: 0.25, ease: 'power2.inOut' }, 0)
+        .fromTo('.hero-lead .wi', { opacity: 0, y: 12 }, { opacity: 1, y: 0, stagger: 0.015, duration: 0.65, ease: 'power2.out' }, 0.6)
+        .fromTo('.hero-actions', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.85)
+        .fromTo('.idx-row', { opacity: 0, y: 28 }, { opacity: 1, y: 0, stagger: 0.07, duration: 0.85, ease: 'power3.out' }, 0.75)
+        .fromTo('.hero-fade', { opacity: 0 }, { opacity: 1, stagger: 0.1, duration: 0.9 }, 0.9)
+        .fromTo('.hero .seal', { scale: 1.8, opacity: 0, rotate: -16 }, { scale: 1, opacity: 1, rotate: -5, duration: 0.55, ease: 'back.out(2.2)' }, 1.4)
         .add(() => {
           const s = root.current?.querySelector('.hero .seal')?.getBoundingClientRect();
-          if (s) ink.burst(s.left + s.width / 2, s.top + s.height / 2, 0.6);
-        }, 2.3);
+          if (s) ink.burst(s.left + s.width / 2, s.top + s.height / 2, 0.55);
+        }, 1.5);
     },
     { scope: root, dependencies: [ready] },
   );
@@ -98,14 +98,15 @@ export function Hero({ ready }: { ready: boolean }) {
     gsap.fromTo(
       inv,
       { clipPath: `circle(0px at ${x}px ${y}px)` },
-      { clipPath: `circle(${R}px at ${x}px ${y}px)`, duration: 0.8, ease: 'power3.out' },
+      { clipPath: `circle(${R}px at ${x}px ${y}px)`, duration: 0.75, ease: 'power3.out' },
     );
     if (finePointer) {
       setPv(i);
-      gsap.to(preview.current, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'power3.out' });
+      gsap.to(preview.current, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power3.out' });
       ink.splat(e.clientX, e.clientY, 0, 0, 0.55, 0.0008);
     }
   };
+
   const leave = (e: RPointerEvent<HTMLLIElement>) => {
     const row = e.currentTarget;
     const inv = row.querySelector('.idx-inv');
@@ -113,40 +114,33 @@ export function Hero({ ready }: { ready: boolean }) {
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
     gsap.killTweensOf(inv);
-    gsap.to(inv, { clipPath: `circle(0px at ${x}px ${y}px)`, duration: 0.6, ease: 'power3.inOut' });
-    gsap.to(preview.current, { autoAlpha: 0, scale: 0.85, duration: 0.4 });
+    gsap.to(inv, { clipPath: `circle(0px at ${x}px ${y}px)`, duration: 0.55, ease: 'power3.inOut' });
+    gsap.to(preview.current, { autoAlpha: 0, scale: 0.85, duration: 0.35 });
   };
 
-  const row = (c: (typeof chapters)[number], inverted: boolean) => (
+  const row = (c: (typeof homeHero.indexEntries)[number], inverted: boolean) => (
     <div className={inverted ? 'idx-layer idx-inv' : 'idx-layer'} aria-hidden={inverted || undefined}>
-      <span className="idx-num f-display">{c.numeral}</span>
+      <span className="idx-num f-display">{c.num}</span>
       {inverted ? (
         <span className="idx-title idx-script f-copper">{c.preview}</span>
       ) : (
         <span className="idx-title f-display">{c.title}</span>
       )}
       <span className={inverted ? 'idx-glyph f-wild' : 'idx-glyph f-brush'}>{c.glyph}</span>
-      <span className="idx-folio lbl">Folio {String(c.subs[0].folio).padStart(2, '0')}</span>
+      <span className="idx-folio lbl">Open →</span>
     </div>
   );
 
-  const c = chapters[pv];
+  const active = homeHero.indexEntries[pv];
 
   return (
-    <section className="hero" ref={root} data-theme="paper" id="top" data-folio="0" data-label="Prologue" data-cursor="Paint">
+    <section className="hero" ref={root} data-theme="paper" id="sec-hero" data-cursor="Paint">
       <div className="hero-layers" aria-hidden>
         <div className="hl hl-shu f-brush" data-depth="1.2">
-          书
+          書
         </div>
         <div className="hl hl-ei f-wild" data-depth="0.55">
-          永
-        </div>
-        <div className="hl hl-deva f-deva" data-depth="2">
-          अक्षर
-          <small className="lbl">akṣara · imperishable</small>
-        </div>
-        <div className="hl hl-sansui f-jp" data-depth="1.6">
-          山水
+          文
         </div>
         <svg className="hl hero-curves" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" data-depth="0.8">
           <Hair d={circlePath(1250, 330, 232)} className="faint" />
@@ -161,54 +155,56 @@ export function Hero({ ready }: { ready: boolean }) {
 
       <div className="hero-content">
         <div className="hero-top hero-fade">
-          <span className="lbl">{hero.eyebrow}</span>
-          <span className="lbl hero-top-r">Prologue · ten folios · five chapters</span>
+          <span className="lbl">{homeHero.eyebrow}</span>
+          <span className="lbl hero-top-r">Researched first · 35 checks · Kolkata / Global</span>
         </div>
 
         <div className="hero-title-wrap">
           <p className="hero-pre f-display">
-            <Rich text={hero.pre} />
+            <Rich text={homeHero.headlinePre} />
           </p>
-          <h1 className="hero-title f-copper">{hero.title}</h1>
+          <h1 className="hero-title hero-headline f-display">
+            <Rich text={homeHero.headlineMain} />
+          </h1>
         </div>
 
-        <aside className="hero-vert hero-fade" aria-label={hero.verticalGloss}>
-          <span className="hero-vert-cjk f-jp">{hero.vertical}</span>
+        <aside className="hero-vert hero-fade" aria-hidden>
+          <span className="hero-vert-cjk f-jp">言葉の力</span>
           <Seal glyph="書" size="sm" />
         </aside>
 
         <div className="hero-bottom">
           <div className="hero-left">
             <p className="hero-lead f-serif">
-              <Rich text={hero.lead} />
+              <Rich text={homeHero.subheadline} />
             </p>
+            <div className="hero-actions">
+              <ActionButton to={homeHero.button1.to} label={homeHero.button1.label} variant="solid" cursor="Book" />
+              <ActionButton to={homeHero.button2.to} label={homeHero.button2.label} variant="outline" cursor="Work" />
+            </div>
             <p className="hero-hint lbl hero-fade">
               <span className="hero-hint-dot" />
-              {hero.hint}
+              {homeHero.microcopy}
             </p>
           </div>
+
           <div className="hero-index">
             <div className="idx-head lbl hero-fade">
-              <span>Index of chapters</span>
-              <span>Hover to ink · click to open</span>
+              <span>Inside the studio</span>
             </div>
             <ul className="idx">
-              {chapters.map((ch, i) => (
+              {homeHero.indexEntries.map((entry, i) => (
                 <li
-                  key={ch.id}
+                  key={entry.to}
                   className="idx-row"
                   data-cursor="Open"
                   onPointerEnter={(e) => enter(e, i)}
                   onPointerLeave={leave}
                 >
-                  <button
-                    className="idx-btn"
-                    onClick={() => scrollToTarget('#' + ch.id)}
-                    aria-label={`Chapter ${ch.numeral}: ${ch.title}`}
-                  >
-                    {row(ch, false)}
-                  </button>
-                  {row(ch, true)}
+                  <Link to={entry.to} className="idx-btn" aria-label={entry.title}>
+                    {row(entry, false)}
+                  </Link>
+                  {row(entry, true)}
                 </li>
               ))}
             </ul>
@@ -216,17 +212,15 @@ export function Hero({ ready }: { ready: boolean }) {
         </div>
 
         <div className="hero-scroll hero-fade" aria-hidden>
-          <span className="lbl">Unroll the codex</span>
+          <span className="lbl">Scroll to read</span>
           <span className="hero-scroll-line" />
         </div>
       </div>
 
       <div className="idx-preview" ref={preview} aria-hidden>
-        <span className="idx-pv-glyph f-brush">{c.glyph}</span>
-        <span className="idx-pv-word f-copper">{c.preview}</span>
-        <span className="idx-pv-meta lbl">
-          Chapter {c.numeral} · {c.sanskrit} · {c.gloss}
-        </span>
+        <span className="idx-pv-glyph f-brush">{active.glyph}</span>
+        <span className="idx-pv-word f-copper">{active.preview}</span>
+        <span className="idx-pv-meta lbl">{active.title}</span>
       </div>
     </section>
   );
