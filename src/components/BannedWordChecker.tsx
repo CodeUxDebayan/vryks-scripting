@@ -2,6 +2,7 @@ import { Fragment, useMemo, useState } from 'react';
 import { bannedWordsSection } from '../content';
 import { ink } from '../lib/fluid';
 import { ActionButton } from './PagePrimitives';
+import { Rich } from './Rich';
 
 function escapeRegex(str: string) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -60,7 +61,9 @@ export function BannedWordChecker() {
       <div className="banned-head">
         <div>
           <span className="lbl muted-lbl">Banned list · QA gate</span>
-          <h3 className="banned-title f-display">{bannedWordsSection.subheadline}</h3>
+          <h3 className="banned-title f-display">
+            <Rich text={bannedWordsSection.subheadline} />
+          </h3>
         </div>
         <p className="banned-body f-serif">{bannedWordsSection.body}</p>
       </div>

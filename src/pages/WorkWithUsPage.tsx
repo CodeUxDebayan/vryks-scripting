@@ -3,6 +3,7 @@ import { setPageMeta } from '../lib/router';
 import { workWithUsCopy, workWithUsMeta } from '../content';
 import { InkEdge } from '../components/Opener';
 import { ClosingCta, PageHero } from '../components/PagePrimitives';
+import { Rich } from '../components/Rich';
 import { Seal } from '../components/Seal';
 
 export function WorkWithUsPage() {
@@ -49,7 +50,9 @@ export function WorkWithUsPage() {
       <section className="sec sec-pricing" data-theme="ink">
         <div className="sec-inner sec-narrow">
           <span className="lbl muted-lbl">Section 03 · Pricing</span>
-          <h2 className="sec-h2 f-display">{workWithUsCopy.pricing.headline}</h2>
+          <h2 className="sec-h2 f-display">
+            <Rich text={workWithUsCopy.pricing.headline} />
+          </h2>
           <p className="pricing-body f-serif">{workWithUsCopy.pricing.body}</p>
         </div>
       </section>

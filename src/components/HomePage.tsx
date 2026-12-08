@@ -109,7 +109,9 @@ export function HomePage({ ready }: { ready: boolean }) {
         <div className="sec-inner">
           <div className="sec-head-row">
             <span className="lbl muted-lbl">Section 02 · Social Proof</span>
-            <h2 className="sec-h2 f-display">{homeSocialProof.headline}</h2>
+            <h2 className="sec-h2 f-display">
+              <Rich text={homeSocialProof.headline} />
+            </h2>
           </div>
 
           <div className="logo-strip" aria-label="Client brands">
@@ -214,7 +216,9 @@ export function HomePage({ ready }: { ready: boolean }) {
 
           <div className="home-www">
             <div className="home-www-head">
-              <h3 className="sec-h3 f-display">{homeWhatWeWrite.subheadline}</h3>
+              <h3 className="sec-h3 f-display">
+                <Rich text={homeWhatWeWrite.subheadline} />
+              </h3>
               <ActionButton to={homeWhatWeWrite.button.to} label={homeWhatWeWrite.button.label} variant="outline" cursor="Services" />
             </div>
 

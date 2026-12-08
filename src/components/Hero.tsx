@@ -71,8 +71,12 @@ export function Hero({ ready }: { ready: boolean }) {
     () => {
       if (!ready) return;
       const tl = gsap.timeline({ delay: 0.04 });
-      tl.fromTo('.hero-title', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.7, ease: 'power2.inOut' })
-        .fromTo('.hero-pre .wi', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.06, duration: 0.85, ease: 'power3.out' }, 0.08)
+      tl.fromTo(
+        '.hero-title .wi',
+        { opacity: 0, yPercent: 42, filter: 'blur(8px)' },
+        { opacity: 1, yPercent: 0, filter: 'blur(0px)', stagger: 0.075, duration: 1.05, ease: 'power3.out' },
+      )
+        .fromTo('.hero-pre .wi', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.06, duration: 0.85, ease: 'power3.out' }, 0.05)
         .to('.hero-curves [data-draw]', { attr: { 'stroke-dashoffset': 0 }, duration: 2.2, stagger: 0.25, ease: 'power2.inOut' }, 0)
         .fromTo('.hero-lead .wi', { opacity: 0, y: 12 }, { opacity: 1, y: 0, stagger: 0.015, duration: 0.65, ease: 'power2.out' }, 0.6)
         .fromTo('.hero-actions', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.85)

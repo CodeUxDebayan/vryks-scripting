@@ -3,6 +3,7 @@ import { setPageMeta } from '../lib/router';
 import { caseStudies } from '../content';
 import { InkEdge } from '../components/Opener';
 import { ActionButton, ClosingCta, PageHero } from '../components/PagePrimitives';
+import { Rich } from '../components/Rich';
 
 export function CaseStudyPage({ slug }: { slug: string }) {
   const index = caseStudies.findIndex((c) => c.slug === slug);
@@ -26,7 +27,9 @@ export function CaseStudyPage({ slug }: { slug: string }) {
       <section className="sec sec-case-before" data-theme="ink">
         <div className="sec-inner sec-narrow">
           <span className="lbl muted-lbl">Section 02 · Before</span>
-          <h2 className="sec-h2 f-display">What the old copy said.</h2>
+          <h2 className="sec-h2 f-display">
+            <Rich text="What the old copy said." />
+          </h2>
           <blockquote className="case-before-quote f-serif">{cs.beforeLine}</blockquote>
         </div>
       </section>
@@ -54,7 +57,9 @@ export function CaseStudyPage({ slug }: { slug: string }) {
         <div className="sec-inner">
           <div className="sec-head-row">
             <span className="lbl muted-lbl">Section 05 · What We Wrote</span>
-            <h2 className="sec-h2 f-display">Before and after, line by line.</h2>
+            <h2 className="sec-h2 f-display">
+              <Rich text="Before and after, line by line." />
+            </h2>
           </div>
 
           <div className="case-pieces">
@@ -82,7 +87,9 @@ export function CaseStudyPage({ slug }: { slug: string }) {
         <div className="sec-inner">
           <div className="sec-head-row">
             <span className="lbl muted-lbl">Section 06 · What Happened</span>
-            <h2 className="sec-h2 f-display">Measured after launch.</h2>
+            <h2 className="sec-h2 f-display">
+              <Rich text="Measured after launch." />
+            </h2>
           </div>
 
           <div className="why-table-wrap">
@@ -113,7 +120,9 @@ export function CaseStudyPage({ slug }: { slug: string }) {
           {/* Section 7 · Client Testimonial */}
           <figure className="case-testimonial">
             <span className="lbl muted-lbl">Section 07 · Client Testimonial</span>
-            <blockquote className="case-test-quote f-display">{cs.testimonial.quote}</blockquote>
+            <blockquote className="case-test-quote f-display">
+              <Rich text={cs.testimonial.quote} />
+            </blockquote>
             <figcaption className="lbl">
               {cs.testimonial.name} · {cs.testimonial.role}, {cs.testimonial.brand}
             </figcaption>

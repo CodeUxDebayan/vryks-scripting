@@ -4,6 +4,7 @@ import { ink } from '../lib/fluid';
 import { startCopy, startMeta } from '../content';
 import { InkEdge } from '../components/Opener';
 import { PageHero } from '../components/PagePrimitives';
+import { Rich } from '../components/Rich';
 
 function looksLikeValidUrl(value: string) {
   const trimmed = value.trim();
@@ -129,7 +130,7 @@ export function StartPage({ initialMode = 'session' }: { initialMode?: 'session'
           </div>
 
           <h2 className="sec-h2 f-display">
-            {mode === 'audit' ? startCopy.form.auditHeadline : startCopy.form.headline}
+            <Rich text={mode === 'audit' ? startCopy.form.auditHeadline : startCopy.form.headline} />
           </h2>
           {mode === 'audit' && <p className="f-serif start-audit-lead">{startCopy.form.auditNote}</p>}
 
@@ -320,7 +321,9 @@ export function StartPage({ initialMode = 'session' }: { initialMode?: 'session'
       <section className="sec sec-start-alt" data-theme="ink">
         <div className="sec-inner sec-narrow">
           <span className="lbl muted-lbl">Alternative</span>
-          <h2 className="sec-h2 f-display">{startCopy.alternative.headline}</h2>
+          <h2 className="sec-h2 f-display">
+            <Rich text={startCopy.alternative.headline} />
+          </h2>
           <p className="f-serif start-alt-body">{startCopy.alternative.body}</p>
           <button type="button" className="btn-pill btn-pill-outline lbl" onClick={switchToAudit} data-cursor="Audit">
             <span>{startCopy.alternative.button}</span>

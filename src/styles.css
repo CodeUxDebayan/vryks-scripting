@@ -144,9 +144,11 @@ main {
   font-family: var(--copper);
   font-style: normal;
   font-size: 1.42em;
-  line-height: 0.6;
+  line-height: 0.65;
   letter-spacing: 0;
-  padding: 0 0.04em;
+  display: inline-block;
+  padding: 0.14em 0.3em 0.16em 0.14em;
+  margin: -0.14em -0.18em -0.16em -0.06em;
 }
 
 /* ---------- hand-drawn marks ---------- */
@@ -696,23 +698,24 @@ main {
 }
 .hero-title {
   margin: -0.12em 0 -0.28em -0.04em;
-  padding: 0.12em 0.28em 0.32em 0.04em;
+  padding: 0.12em 0.32em 0.32em 0.04em;
   font-size: clamp(6.5rem, 19vw, 23rem);
   line-height: 0.95;
   font-weight: 400;
   letter-spacing: 0;
-  clip-path: inset(0% 100% 0% 0%);
   width: max-content;
   max-width: 100%;
+  overflow: visible;
 }
 .hero-headline {
   margin: 0.08em 0 0;
-  padding: 0.04em 0.16em 0.12em 0;
+  padding: 0.06em 0.28em 0.18em 0;
   font-size: clamp(3.4rem, 8.4vw, 9.4rem);
   line-height: 0.94;
   letter-spacing: -0.02em;
   width: auto;
   max-width: 12.5ch;
+  overflow: visible;
 }
 .hero-headline .w-em {
   font-size: 1.32em;
@@ -828,7 +831,7 @@ main {
   font-size: clamp(2.2rem, 3.4vw, 3.6rem);
   line-height: 0.8;
   overflow: visible;
-  padding-left: 0.2em;
+  padding: 0.1em 0.35em 0.14em 0.2em;
 }
 .idx-glyph {
   font-size: 2.1rem;
@@ -961,9 +964,7 @@ main {
   letter-spacing: -0.015em;
 }
 .op-title .w {
-  overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  overflow: visible;
 }
 .op-glyph-wrap {
   grid-column: 2;
@@ -1174,14 +1175,13 @@ main {
 .stage-title {
   margin: 0.25em 0 0.2em;
   font-size: clamp(3rem, 6.4vw, 7.6rem);
-  line-height: 0.9;
+  line-height: 0.94;
   font-weight: 400;
   letter-spacing: -0.015em;
+  overflow: visible;
 }
 .stage-title .w {
-  overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  overflow: visible;
 }
 .stage-kicker {
   margin: 0;

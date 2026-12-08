@@ -3,6 +3,7 @@ import { setPageMeta } from '../lib/router';
 import { scriptsCopy, scriptsMeta } from '../content';
 import { InkEdge } from '../components/Opener';
 import { ActionButton, ClosingCta, PageHero } from '../components/PagePrimitives';
+import { Rich } from '../components/Rich';
 import { Seal } from '../components/Seal';
 
 export function ScriptsPage() {
@@ -32,7 +33,9 @@ export function ScriptsPage() {
         <div className="sec-inner">
           <div className="sec-head-row">
             <span className="lbl muted-lbl">Section 02 · Script Sample</span>
-            <h2 className="sec-h2 f-display">{scriptsCopy.sample.headline}</h2>
+            <h2 className="sec-h2 f-display">
+              <Rich text={scriptsCopy.sample.headline} />
+            </h2>
             <p className="sec-lead f-serif">{scriptsCopy.sample.body}</p>
           </div>
 
@@ -88,7 +91,9 @@ export function ScriptsPage() {
         <div className="sec-inner">
           <div className="sec-head-row">
             <span className="lbl muted-lbl">Section 03 · Formats</span>
-            <h2 className="sec-h2 f-display">{scriptsCopy.whatWeScript.headline}</h2>
+            <h2 className="sec-h2 f-display">
+              <Rich text={scriptsCopy.whatWeScript.headline} />
+            </h2>
           </div>
 
           <div className="formats-grid">
@@ -110,7 +115,9 @@ export function ScriptsPage() {
         <div className="sec-inner">
           <div className="sec-head-row">
             <span className="lbl muted-lbl">Section 04 · Video Craft</span>
-            <h2 className="sec-h2 f-display">{scriptsCopy.howWeWrite.headline}</h2>
+            <h2 className="sec-h2 f-display">
+              <Rich text={scriptsCopy.howWeWrite.headline} />
+            </h2>
           </div>
 
           <div className="rules-list">

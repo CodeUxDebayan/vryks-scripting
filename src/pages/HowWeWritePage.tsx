@@ -4,6 +4,7 @@ import { howWeWriteCopy, howWeWriteMeta } from '../content';
 import { InkEdge } from '../components/Opener';
 import { ClosingCta, PageHero } from '../components/PagePrimitives';
 import { PlateStage, type StagePlateSub } from '../components/PlateStage';
+import { Rich } from '../components/Rich';
 
 const processStage: StagePlateSub = {
   kind: 'plate',
@@ -51,7 +52,9 @@ export function HowWeWritePage() {
       <section className="sec sec-wont" data-theme="ink">
         <div className="sec-inner sec-narrow">
           <span className="lbl muted-lbl">Section 03 · Standards</span>
-          <h2 className="sec-h2 f-display">{howWeWriteCopy.wontDo.headline}</h2>
+          <h2 className="sec-h2 f-display">
+            <Rich text={howWeWriteCopy.wontDo.headline} />
+          </h2>
           <ul className="wont-manifesto">
             {howWeWriteCopy.wontDo.items.map((item, idx) => (
               <li key={item} className="wont-row">

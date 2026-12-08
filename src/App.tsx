@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScrollTrigger } from './lib/gsap';
 import { initScroll } from './lib/scroll';
 import { installFog } from './lib/fog';
+import { useScrollReveals } from './lib/useScrollReveals';
 import { RouterProvider, parseLocation, useRouter } from './lib/router';
 import { Loader } from './components/Loader';
 import { Cursor, InkFluid, Masthead, Rail, type RailSection } from './components/Chrome';
@@ -53,6 +54,10 @@ function AppShell() {
   const isInitialHome = parseLocation(window.location.pathname, window.location.search).page === 'home';
   const [opened, setOpened] = useState(!isInitialHome);
   const [done, setDone] = useState(!isInitialHome);
+  const shellRef = useRef<HTMLDivElement>(null);
+  const routeKey = route.page + (route.page === 'case-study' ? route.slug : '');
+
+  useScrollReveals(shellRef, routeKey, done);
 
   useEffect(() => {
     initScroll();
@@ -102,8 +107,10 @@ function AppShell() {
       <Cursor />
       <Masthead />
       <Rail sections={route.page === 'home' ? HOME_SECTIONS : undefined} />
-      <main key={route.page + (route.page === 'case-study' ? route.slug : '')}>{renderPage()}</main>
-      <Footer />
+      <div ref={shellRef}>
+        <main key={routeKey}>{renderPage()}</main>
+        <Footer />
+      </div>
       {!done && <Loader onOpen={() => setOpened(true)} onDone={() => setDone(true)} />}
     </>
   );

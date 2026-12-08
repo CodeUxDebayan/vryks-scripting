@@ -3,6 +3,7 @@ import { Link, setPageMeta } from '../lib/router';
 import { caseStudies, openingLines, workCopy, workFilters, workMeta, type OpeningLine, type WorkFilter } from '../content';
 import { InkEdge } from '../components/Opener';
 import { ClosingCta, PageHero } from '../components/PagePrimitives';
+import { Rich } from '../components/Rich';
 
 export function WorkPage() {
   const [filter, setFilter] = useState<WorkFilter>('All writing');
@@ -96,7 +97,9 @@ export function WorkPage() {
         <div className="sec-inner">
           <div className="sec-head-row">
             <span className="lbl muted-lbl">Section 03 · {workCopy.caseStudiesLabel}</span>
-            <h2 className="sec-h2 f-display">What happened after the words went live.</h2>
+            <h2 className="sec-h2 f-display">
+              <Rich text="What happened after the words went live." />
+            </h2>
           </div>
 
           <div className="cases-grid">
