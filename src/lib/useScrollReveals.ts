@@ -2,26 +2,26 @@ import type { RefObject } from 'react';
 import { gsap, reduced, useGSAP } from './gsap';
 
 const STAGGER_GROUPS: [string, string, number][] = [
-  ['.logo-strip', '.logo-chip', 0.045],
-  ['.testimonial-grid', '.spec-card', 0.08],
-  ['.results-strip', '.result-cell', 0.08],
-  ['.studio-strip', '.studio-stat', 0.07],
-  ['.features-grid', '.feature-cell', 0.06],
-  ['.idx-wide', '.idx-row', 0.045],
-  ['.banned-words', '.banned-word', 0.014],
-  ['.why-table tbody', 'tr', 0.06],
-  ['.why-callouts', '.why-card', 0.08],
-  ['.faq-list', '.faq-item', 0.05],
-  ['.service-plates', '.service-plate', 0.08],
-  ['.formats-grid', '.format-cell', 0.06],
-  ['.rules-list', '.rule-row', 0.07],
-  ['.wont-manifesto', '.wont-row', 0.07],
-  ['.opener-grid', '.opener-card', 0.07],
-  ['.cases-grid', '.case-card', 0.08],
-  ['.models-grid', '.model-card', 0.09],
-  ['.happens-grid', '.happens-cell', 0.08],
-  ['.case-split', '.case-box', 0.09],
-  ['.case-pieces', '.case-piece', 0.09],
+  ['.logo-strip', '.logo-chip', 0.04],
+  ['.testimonial-grid', '.spec-card', 0.07],
+  ['.results-strip', '.result-cell', 0.07],
+  ['.studio-strip', '.studio-stat', 0.06],
+  ['.features-grid', '.feature-cell', 0.05],
+  ['.idx-wide', '.idx-row', 0.04],
+  ['.banned-words', '.banned-word', 0.012],
+  ['.why-table tbody', 'tr', 0.05],
+  ['.why-callouts', '.why-card', 0.07],
+  ['.faq-list', '.faq-item', 0.045],
+  ['.service-plates', '.service-plate', 0.07],
+  ['.formats-grid', '.format-cell', 0.055],
+  ['.rules-list', '.rule-row', 0.06],
+  ['.wont-manifesto', '.wont-row', 0.06],
+  ['.opener-grid', '.opener-card', 0.065],
+  ['.cases-grid', '.case-card', 0.07],
+  ['.models-grid', '.model-card', 0.08],
+  ['.happens-grid', '.happens-cell', 0.07],
+  ['.case-split', '.case-box', 0.08],
+  ['.case-pieces', '.case-piece', 0.08],
 ];
 
 /**
@@ -33,7 +33,7 @@ export function useScrollReveals(scope: RefObject<HTMLElement | null>, key: stri
     () => {
       if (!enabled || reduced || !scope.current) return;
 
-      // 1. Word-by-word scroll reveals for editorial headings
+      // 1. Word-by-word scroll reveals for editorial headings (no blur filter to avoid text compositing flicker)
       scope.current
         .querySelectorAll<HTMLElement>('.sec .sec-h2, .sec .sec-h3, .problem-headline, .banned-title, .case-test-quote, .colo-title, .foot-line')
         .forEach((heading) => {
@@ -41,34 +41,35 @@ export function useScrollReveals(scope: RefObject<HTMLElement | null>, key: stri
           if (words.length > 0) {
             gsap.fromTo(
               words,
-              { opacity: 0.1, yPercent: 28, filter: 'blur(4px)' },
+              { opacity: 0, y: 20 },
               {
                 opacity: 1,
-                yPercent: 0,
-                filter: 'blur(0px)',
-                stagger: 0.032,
-                duration: 0.85,
+                y: 0,
+                stagger: 0.03,
+                duration: 0.75,
                 ease: 'power3.out',
+                clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: heading,
-                  start: 'top 88%',
-                  toggleActions: 'play none none reverse',
+                  start: 'top 94%',
+                  toggleActions: 'play none none none',
                 },
               },
             );
           } else {
             gsap.fromTo(
               heading,
-              { opacity: 0, y: 28 },
+              { opacity: 0, y: 22 },
               {
                 opacity: 1,
                 y: 0,
-                duration: 0.8,
+                duration: 0.75,
                 ease: 'power3.out',
+                clearProps: 'transform,opacity',
                 scrollTrigger: {
                   trigger: heading,
-                  start: 'top 88%',
-                  toggleActions: 'play none none reverse',
+                  start: 'top 94%',
+                  toggleActions: 'play none none none',
                 },
               },
             );
@@ -83,16 +84,17 @@ export function useScrollReveals(scope: RefObject<HTMLElement | null>, key: stri
         .forEach((el) => {
           gsap.fromTo(
             el,
-            { opacity: 0, y: 22 },
+            { opacity: 0, y: 18 },
             {
               opacity: 1,
               y: 0,
-              duration: 0.75,
+              duration: 0.7,
               ease: 'power3.out',
+              clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: el,
-                start: 'top 90%',
-                toggleActions: 'play none none reverse',
+                start: 'top 95%',
+                toggleActions: 'play none none none',
               },
             },
           );
@@ -105,17 +107,18 @@ export function useScrollReveals(scope: RefObject<HTMLElement | null>, key: stri
           if (!items.length) return;
           gsap.fromTo(
             items,
-            { opacity: 0, y: 26 },
+            { opacity: 0, y: 22 },
             {
               opacity: 1,
               y: 0,
               stagger,
-              duration: 0.72,
+              duration: 0.68,
               ease: 'power3.out',
+              clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: parent,
-                start: 'top 88%',
-                toggleActions: 'play none none reverse',
+                start: 'top 94%',
+                toggleActions: 'play none none none',
               },
             },
           );
@@ -128,9 +131,9 @@ export function useScrollReveals(scope: RefObject<HTMLElement | null>, key: stri
         .forEach((num) => {
           gsap.fromTo(
             num,
-            { y: 14 },
+            { y: 10 },
             {
-              y: -14,
+              y: -10,
               ease: 'none',
               scrollTrigger: {
                 trigger: num,

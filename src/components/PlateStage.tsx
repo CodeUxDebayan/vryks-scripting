@@ -6,6 +6,10 @@ import { InkstoneArt, LatinArt, MountainsArt, YongArt } from './Art';
 import { ActionButton } from './PagePrimitives';
 import { Rich } from './Rich';
 
+function stripMarks(s: string) {
+  return s.replace(/(\*|\(\(|\)\)|__|~~|==|\^\^)/g, '');
+}
+
 const ART = { inkstone: InkstoneArt, yong: YongArt, mountains: MountainsArt, latin: LatinArt };
 
 type StageBeat = Beat & { title?: string; checks?: string[] };
@@ -174,13 +178,14 @@ export function PlateStage({ sub, chapterTitle }: { sub: StagePlateSub; chapterT
 
       gsap.fromTo(
         q('.stage-head .wi'),
-        { yPercent: 95, opacity: 0 },
+        { yPercent: 60, opacity: 0 },
         {
           yPercent: 0,
           opacity: 1,
-          stagger: 0.06,
+          stagger: 0.04,
+          duration: 0.8,
           ease: 'power3.out',
-          scrollTrigger: { trigger: q('.stage-head')[0], start: 'top 85%', end: 'bottom 58%', scrub: 1 },
+          scrollTrigger: { trigger: q('.stage-head')[0], start: 'top 92%', toggleActions: 'play none none none' },
         },
       );
     },
@@ -235,7 +240,7 @@ export function PlateStage({ sub, chapterTitle }: { sub: StagePlateSub; chapterT
             {sub.frames.map((f, i) => (
               <div className="plate-cap" key={i}>
                 <div className="plate-reading f-display">{f.reading}</div>
-                <p className="plate-caption f-serif">{f.caption}</p>
+                <p className="plate-caption f-serif">{stripMarks(f.caption)}</p>
               </div>
             ))}
           </figcaption>

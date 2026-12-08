@@ -65,35 +65,38 @@ export function RouterProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    if (!nextHash) {
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(0, { immediate: true });
+      window.scrollTo(0, 0);
+    }
+
     window.history.pushState({}, '', nextPath + nextSearch + nextHash);
     setLoc({ pathname: nextPath, search: nextSearch });
 
     requestAnimationFrame(() => {
-      ScrollTrigger.getAll().forEach((st) => st.kill());
-      const lenis = getLenis();
       if (nextHash) {
+        const lenis = getLenis();
         const el = document.querySelector(nextHash) as HTMLElement | null;
         if (el) {
           if (lenis) lenis.scrollTo(el, { duration: 1.1 });
           else el.scrollIntoView({ behavior: 'smooth' });
         }
-      } else {
-        if (lenis) lenis.scrollTo(0, { immediate: true });
-        window.scrollTo(0, 0);
       }
-      window.setTimeout(() => ScrollTrigger.refresh(), 120);
+      ScrollTrigger.refresh();
+      window.setTimeout(() => ScrollTrigger.refresh(), 180);
     });
   }, []);
 
   useEffect(() => {
     const onPop = () => {
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(0, { immediate: true });
+      window.scrollTo(0, 0);
       setLoc({ pathname: window.location.pathname, search: window.location.search });
       requestAnimationFrame(() => {
-        ScrollTrigger.getAll().forEach((st) => st.kill());
-        const lenis = getLenis();
-        if (lenis) lenis.scrollTo(0, { immediate: true });
-        window.scrollTo(0, 0);
-        window.setTimeout(() => ScrollTrigger.refresh(), 120);
+        ScrollTrigger.refresh();
+        window.setTimeout(() => ScrollTrigger.refresh(), 180);
       });
     };
     window.addEventListener('popstate', onPop);
