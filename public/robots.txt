@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://copy.vryks.com/sitemap.xml

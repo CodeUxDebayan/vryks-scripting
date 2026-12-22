@@ -4,7 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f5f4ef" />
+    <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/mrs-saint-delafield.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://copy.vryks.com/" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VRYKS Copy" />
+    <meta property="og:title" content="Copywriting, Content and Scriptwriting Studio | VRYKS Copy" />
+    <meta property="og:description" content="VRYKS Copy writes websites, ads, reel and film scripts, content, emails and founder posts. Researched first, in your voice, checked on 35 points." />
+    <meta property="og:url" content="https://copy.vryks.com/" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://copy.vryks.com/#org","name":"VRYKS Copy","url":"https://copy.vryks.com/","email":"copy@vryks.com","parentOrganization":{"@type":"Organization","name":"VRYKS","url":"https://vryks.com"}},{"@type":"WebSite","@id":"https://copy.vryks.com/#site","url":"https://copy.vryks.com/","name":"VRYKS Copy","publisher":{"@id":"https://copy.vryks.com/#org"}}]}
+    </script>
     <title>Copywriting, Content and Scriptwriting Studio | VRYKS Copy</title>
     <meta
       name="description"
@@ -12,13 +27,13 @@
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Kaushan+Script&family=Liu+Jian+Mao+Cao&family=Mrs+Saint+Delafield&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Nothing+You+Could+Do&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Yuji+Boku&family=Zhi+Mang+Xing&display=swap"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Kaushan+Script&family=Liu+Jian+Mao+Cao&family=Nothing+You+Could+Do&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Yuji+Boku&family=Zhi+Mang+Xing&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Kaushan+Script&family=Liu+Jian+Mao+Cao&family=Nothing+You+Could+Do&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Yuji+Boku&family=Zhi+Mang+Xing&display=swap" /></noscript>
   </head>
   <body class="is-loading">
-    <div id="root"></div>
+    <div id="root"><section class="hero" data-theme="paper" id="pre-hero"><div class="hero-content"><div class="hero-title-wrap"><p class="hero-pre f-display"><span class="w"><span class="wi">Your</span></span> <span class="w"><span class="wi">product</span></span> <span class="w"><span class="wi">is</span></span> <span class="w"><span class="wi">brilliant.</span></span></p><h1 class="hero-title hero-headline f-display"><span class="w"><span class="wi">Your</span></span> <span class="w"><span class="wi">copy</span></span> <span class="w"><span class="wi">is</span></span> <em class="w-em"><span class="w"><span class="wi">beige.</span></span></em></h1></div></div></section></div>
+    <div id="pre-cover" style="position:fixed;inset:0;z-index:100;background:#f5f4ef"></div>
+    <script>if(location.pathname.replace(/\/+$/,'')){document.getElementById('pre-hero').remove();document.getElementById('pre-cover').remove()}</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

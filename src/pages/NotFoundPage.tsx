@@ -7,7 +7,7 @@ import { Crops, Seal } from '../components/Seal';
 
 export function NotFoundPage() {
   useEffect(() => {
-    setPageMeta(notFoundCopy.metaTitle, notFoundCopy.metaDescription);
+    setPageMeta(notFoundCopy.metaTitle, notFoundCopy.metaDescription, { noindex: true });
   }, []);
 
   return (

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { ScrollTrigger } from './lib/gsap';
 import { initScroll } from './lib/scroll';
 import { installFog } from './lib/fog';
@@ -8,15 +8,17 @@ import { Loader } from './components/Loader';
 import { Cursor, InkFluid, Masthead, Rail, type RailSection } from './components/Chrome';
 import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
-import { WhatWeWritePage } from './pages/WhatWeWritePage';
-import { ScriptsPage } from './pages/ScriptsPage';
-import { HowWeWritePage } from './pages/HowWeWritePage';
-import { WorkPage } from './pages/WorkPage';
-import { CaseStudyPage } from './pages/CaseStudyPage';
-import { WorkWithUsPage } from './pages/WorkWithUsPage';
-import { FaqPage } from './pages/FaqPage';
-import { StartPage } from './pages/StartPage';
-import { NotFoundPage } from './pages/NotFoundPage';
+// Prerender (SSR build) loads pages eagerly; the browser bundle drops this branch and lazy-loads.
+const ssr = import.meta.env.SSR ? await import('./pages/all') : null;
+const WhatWeWritePage = ssr ? ssr.WhatWeWritePage : lazy(() => import('./pages/WhatWeWritePage').then((m) => ({ default: m.WhatWeWritePage })));
+const ScriptsPage = ssr ? ssr.ScriptsPage : lazy(() => import('./pages/ScriptsPage').then((m) => ({ default: m.ScriptsPage })));
+const HowWeWritePage = ssr ? ssr.HowWeWritePage : lazy(() => import('./pages/HowWeWritePage').then((m) => ({ default: m.HowWeWritePage })));
+const WorkPage = ssr ? ssr.WorkPage : lazy(() => import('./pages/WorkPage').then((m) => ({ default: m.WorkPage })));
+const CaseStudyPage = ssr ? ssr.CaseStudyPage : lazy(() => import('./pages/CaseStudyPage').then((m) => ({ default: m.CaseStudyPage })));
+const WorkWithUsPage = ssr ? ssr.WorkWithUsPage : lazy(() => import('./pages/WorkWithUsPage').then((m) => ({ default: m.WorkWithUsPage })));
+const FaqPage = ssr ? ssr.FaqPage : lazy(() => import('./pages/FaqPage').then((m) => ({ default: m.FaqPage })));
+const StartPage = ssr ? ssr.StartPage : lazy(() => import('./pages/StartPage').then((m) => ({ default: m.StartPage })));
+const NotFoundPage = ssr ? ssr.NotFoundPage : lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
 const HOME_SECTIONS: RailSection[] = [
   { id: 'sec-hero', numeral: '01', label: 'Hero' },
@@ -108,7 +110,9 @@ function AppShell() {
       <Masthead />
       <Rail sections={route.page === 'home' ? HOME_SECTIONS : undefined} />
       <div ref={shellRef}>
-        <main key={routeKey}>{renderPage()}</main>
+        <main key={routeKey}>
+          <Suspense fallback={<div style={{ minHeight: '100svh' }} />}>{renderPage()}</Suspense>
+        </main>
         <Footer />
       </div>
       {!done && <Loader onOpen={() => setOpened(true)} onDone={() => setDone(true)} />}

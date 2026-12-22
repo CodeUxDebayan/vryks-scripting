@@ -118,10 +118,27 @@ export function useRouter() {
   return ctx;
 }
 
-export function setPageMeta(title: string, description: string) {
+const SITE_URL = 'https://copy.vryks.com';
+
+function setHead(selector: string, tag: string, attrs: Record<string, string>, key: string, value: string) {
+  let el = document.head.querySelector(selector);
+  if (!el) {
+    el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    document.head.appendChild(el);
+  }
+  el.setAttribute(key, value);
+}
+
+export function setPageMeta(title: string, description: string, opts: { noindex?: boolean } = {}) {
   document.title = title;
-  const meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.setAttribute('content', description);
+  const url = SITE_URL + (window.location.pathname.replace(/\/+$/, '') || '/');
+  setHead('meta[name="description"]', 'meta', { name: 'description' }, 'content', description);
+  setHead('link[rel="canonical"]', 'link', { rel: 'canonical' }, 'href', url);
+  setHead('meta[property="og:title"]', 'meta', { property: 'og:title' }, 'content', title);
+  setHead('meta[property="og:description"]', 'meta', { property: 'og:description' }, 'content', description);
+  setHead('meta[property="og:url"]', 'meta', { property: 'og:url' }, 'content', url);
+  setHead('meta[name="robots"]', 'meta', { name: 'robots' }, 'content', opts.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large');
 }
 
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {

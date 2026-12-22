@@ -1,3 +1,9 @@
+@font-face{font-family:'Mrs Saint Delafield';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/mrs-saint-delafield.woff2) format('woff2')}
+/* Self-hosted so the above-the-fold faces load with the page, not after Google's CSS. */
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-italic.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/newsreader.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;font-display:swap;src:url(/fonts/newsreader-italic.woff2) format('woff2')}
 /* ==========================================================================
    Vryks · Scripting — a living codex
    Strict monochrome: gallery white and obsidian. No accents.
@@ -693,9 +699,6 @@ main {
   font-style: italic;
   line-height: 1;
 }
-.hero-pre .wi {
-  opacity: 0;
-}
 .hero-title {
   margin: -0.12em 0 -0.28em -0.04em;
   padding: 0.12em 0.32em 0.32em 0.04em;
@@ -748,9 +751,6 @@ main {
   line-height: 1.45;
   max-width: 34em;
   font-weight: 300;
-}
-.hero-lead .wi {
-  opacity: 0;
 }
 .hero-hint {
   margin: 1.6rem 0 0;
@@ -3505,4 +3505,15 @@ main {
 .ld-attr {
   font-family: var(--mono);
   letter-spacing: 0.14em;
+}
+
+
+/* On phones the decorative glyphs must stay smaller than the headline, or they become the LCP element once their font loads. */
+@media (max-width: 760px) {
+  .hl-shu {
+    font-size: min(60vh, 40vw);
+  }
+  .hl-ei {
+    font-size: min(40vh, 28vw);
+  }
 }
