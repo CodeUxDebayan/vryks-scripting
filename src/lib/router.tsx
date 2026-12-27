@@ -118,7 +118,7 @@ export function useRouter() {
   return ctx;
 }
 
-const SITE_URL = 'https://copy.vryks.com';
+const SITE_URL = 'https://scripting.vryks.com';
 
 function setHead(selector: string, tag: string, attrs: Record<string, string>, key: string, value: string) {
   let el = document.head.querySelector(selector);

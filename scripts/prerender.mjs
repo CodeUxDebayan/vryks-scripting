@@ -11,7 +11,7 @@ await build({
   ssr: { noExternal: true },
 });
 
-const loc = (p) => (globalThis.window.location = { pathname: p, search: '', origin: 'https://copy.vryks.com' });
+const loc = (p) => (globalThis.window.location = { pathname: p, search: '', origin: 'https://scripting.vryks.com' });
 globalThis.window = { matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), addEventListener() {}, devicePixelRatio: 1 };
 globalThis.__SSR__ = true;
 
@@ -41,7 +41,7 @@ for (const r of routes) {
     .replace(/(property="og:title" content=)"[^"]*"/, `$1"${esc(m.title)}"`)
     .replace(/(property="og:description" content=)"[^"]*"/, `$1"${esc(m.description)}"`);
   mkdirSync(`dist/${r}`, { recursive: true });
-  writeFileSync(`dist/${r}/index.html`, html.replace(/(rel="canonical" href=|property="og:url" content=)"https:\/\/copy\.vryks\.com\/"/g, `$1"https://copy.vryks.com/${r}"`).replace('<body class="is-loading">', '<body data-prerendered>'));
+  writeFileSync(`dist/${r}/index.html`, html.replace(/(rel="canonical" href=|property="og:url" content=)"https:\/\/scripting\.vryks\.com\/"/g, `$1"https://scripting.vryks.com/${r}"`).replace('<body class="is-loading">', '<body data-prerendered>'));
   console.log('prerendered /' + r);
 }
 rmSync(out, { recursive: true, force: true });
